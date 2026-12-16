@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rust Glass · Galerie</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body, canvas { margin: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+    body { font: 16px/1.5 system-ui, sans-serif; color: #242331; background: #f3f4fa; }
+    canvas:focus { outline: none; }
+    #status { position: absolute; inset: 0; display: grid; place-content: center; padding: 2rem; }
+    #status p { max-width: 34em; margin: .4rem 0; }
+  </style>
+</head>
+<body>
+  <canvas id="rust-glass" aria-label="Rust Glass"></canvas>
+  <div id="status" role="status"><strong>Rust Glass</strong><p>Galerie wird geladen …</p></div>
+  <script type="module">
+    const canvas = document.querySelector("canvas");
+    const status = document.querySelector("#status");
+    const message = status.querySelector("p");
+    const showcase = new URLSearchParams(location.search).get("app") === "showcase";
+    if (showcase) {
+      document.documentElement.lang = "en";
+      document.title = "Rust Glass · Showcase";
+      message.textContent = "Loading showcase …";
+    }
+    function failed(reason) {
+      message.textContent = String(reason);
+      if (!status.isConnected) document.body.append(status);
+    }
+    canvas.addEventListener("rust-glass-ready", () => status.remove(), { once: true });
+    canvas.addEventListener("rust-glass-error", e => failed(e.detail));
+    window.addEventListener("error", e => failed(e.message));
+    window.addEventListener("unhandledrejection", e => failed(e.reason));
+    try {
+      if (!navigator.gpu) throw new Error(showcase
+        ? "WebGPU is unavailable. Use HTTPS or localhost in a WebGPU-enabled browser or WebView."
+        : "WebGPU ist nicht verfügbar. Öffne die Seite über HTTPS oder localhost in einem Browser oder einer WebView mit WebGPU.");
+      const { default: init } = await import(showcase ? "./showcase/showcase.js" : "./templates/templates.js");
+      await init();
+    } catch (error) {
+      failed(error);
+    }
+  </script>
+</body>
+</html>
