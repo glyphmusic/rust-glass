@@ -2,6 +2,8 @@
 
 A Rust UI framework that draws controls in the style of Apple's Liquid Glass on the GPU. Glass bends, blurs and tints whatever is behind it, including other glass. The API is immediate mode, like egui.
 
+> Based on [rust-glass](https://github.com/MasterKPG/rust-glass) originally created by **Mohammad Amara** ([@MasterKPG](https://github.com/MasterKPG)), extended with interactive templates, browser/WebGPU support, and GPU/CPU performance optimizations.
+
 ![Material lab with a clear lens over ribbons](https://raw.githubusercontent.com/glyphmusic/rust-glass/main/preview/lab-clear.jpg)
 
 The tab bar selection lifts into a clear blob while you drag it:
@@ -153,6 +155,10 @@ On an Intel UHD integrated GPU (i5-1345U, Vulkan) at 1770 by 1170 pixels, a fram
 - Screen readers: tested with Windows UI Automation. VoiceOver and Orca have not been tried yet.
 
 The project is early. Plans are in [ROADMAP.md](https://github.com/glyphmusic/rust-glass/blob/main/ROADMAP.md). Contributions are not open.
+
+## Credits
+
+Originally created by **Mohammad Amara** ([@MasterKPG](https://github.com/MasterKPG)) at [github.com/MasterKPG/rust-glass](https://github.com/MasterKPG/rust-glass). All original copyright notices and MIT / Apache-2.0 licenses are preserved.
 
 ## License
 
